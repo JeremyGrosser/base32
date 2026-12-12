@@ -80,10 +80,8 @@ package body Base32_Generic is
          end if;
       end loop;
 
-      if Bits >= 4 then
-         Last := Last + 1;
-         Output (Last) := Element (Shift_Left (Value, 8 - Bits) and 16#FF#);
-      end if;
+      --  Fewer than 8 bits are left: they are the padding Encode added to fill
+      --  its last character, never part of a byte (RFC 4648, section 6).
       return Output (1 .. Last);
    end Decode;
 
